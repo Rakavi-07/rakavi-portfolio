@@ -1,0 +1,186 @@
+/* ============================================================
+   ANIMATIONS — R Rakavi Portfolio
+   ============================================================ */
+
+/* ---- Fade Up (IntersectionObserver driven) ---- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up.delay-1 { transition-delay: 0.1s; }
+.fade-up.delay-2 { transition-delay: 0.2s; }
+.fade-up.delay-3 { transition-delay: 0.3s; }
+.fade-up.delay-4 { transition-delay: 0.4s; }
+.fade-up.delay-5 { transition-delay: 0.5s; }
+.fade-up.delay-6 { transition-delay: 0.6s; }
+
+/* ---- Hero entrance ---- */
+@keyframes heroSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.hero-animate-1 {
+  animation: heroFadeIn 0.7s ease forwards;
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+.hero-animate-2 {
+  animation: heroSlideIn 0.8s ease forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+.hero-animate-3 {
+  animation: heroFadeIn 0.7s ease forwards;
+  animation-delay: 0.45s;
+  opacity: 0;
+}
+.hero-animate-4 {
+  animation: heroFadeIn 0.7s ease forwards;
+  animation-delay: 0.6s;
+  opacity: 0;
+}
+.hero-animate-5 {
+  animation: heroFadeIn 0.7s ease forwards;
+  animation-delay: 0.75s;
+  opacity: 0;
+}
+.hero-animate-img {
+  animation: heroScale 0.9s ease forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+/* ---- Rotating gradient ring ---- */
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.rotate-ring {
+  animation: rotateBorder 8s linear infinite;
+}
+
+@keyframes rotateBorderReverse {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+.rotate-ring-reverse {
+  animation: rotateBorderReverse 12s linear infinite;
+}
+
+/* ---- Particles / dots ---- */
+@keyframes floatDot {
+  0%   { transform: translateY(0px) scale(1); opacity: 0.6; }
+  50%  { transform: translateY(-12px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(0px) scale(1); opacity: 0.6; }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--purple-primary);
+  animation: floatDot linear infinite;
+  pointer-events: none;
+}
+
+/* ---- Pulse glow ---- */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); }
+  50%       { box-shadow: 0 0 40px rgba(168, 85, 247, 0.45); }
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* ---- Scroll indicator bounce ---- */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50%       { transform: translateY(6px); opacity: 0.5; }
+}
+
+.scroll-bounce {
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+/* ---- Stock chart line draw ---- */
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.chart-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 2s ease forwards;
+}
+
+/* ---- Subtle shimmer on cards ---- */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ---- Typewriter cursor blink ---- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '|';
+  color: var(--purple-primary);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* ---- Nav active underline slide ---- */
+@keyframes slideUnderline {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* ---- Float animation for decorative elements ---- */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.float-y {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+/* ---- Orbit line rotation ---- */
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.orbit-rotate {
+  animation: orbitRotate 20s linear infinite;
+}

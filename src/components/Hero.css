@@ -1,0 +1,311 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radial glow beneath hero */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 30%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.07) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: 5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- LEFT ---- */
+.hero__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hero__greeting {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+.hero__name {
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.hero__roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.hero__dot {
+  color: var(--purple-primary);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.hero__desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin-bottom: 2.25rem;
+}
+
+.hero__buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---- RIGHT ---- */
+.hero__right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__circle-wrap {
+  position: relative;
+  width: 380px;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer orbit decoration */
+.hero__orbit {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  border: 1px dashed rgba(168, 85, 247, 0.15);
+}
+
+/* Rotating gradient rings */
+.hero__ring-outer {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    var(--purple-primary) 20%,
+    var(--blue-electric) 40%,
+    transparent 55%,
+    transparent 100%
+  );
+  padding: 3px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.hero__ring-inner {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 180deg,
+    transparent 0%,
+    var(--cyan-accent) 15%,
+    var(--purple-dark) 35%,
+    transparent 50%,
+    transparent 100%
+  );
+  padding: 2px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.6;
+}
+
+/* Main circle */
+.hero__circle {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(168, 85, 247, 0.35);
+  background: linear-gradient(135deg, #0B1120, #080D1C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Tiny glowing dot accents */
+.hero__dot-accent {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.hero__dot-accent--1 {
+  width: 10px;
+  height: 10px;
+  background: var(--purple-primary);
+  box-shadow: 0 0 12px var(--purple-primary);
+  top: 10%;
+  right: 5%;
+  animation: floatDot 3.5s ease-in-out infinite;
+}
+
+.hero__dot-accent--2 {
+  width: 7px;
+  height: 7px;
+  background: var(--cyan-accent);
+  box-shadow: 0 0 10px var(--cyan-accent);
+  bottom: 15%;
+  left: 5%;
+  animation: floatDot 4.5s ease-in-out infinite reverse;
+}
+
+.hero__dot-accent--3 {
+  width: 5px;
+  height: 5px;
+  background: var(--blue-electric);
+  box-shadow: 0 0 8px var(--blue-electric);
+  top: 55%;
+  right: 2%;
+  animation: floatDot 3s ease-in-out infinite 1s;
+}
+
+/* Scroll indicator */
+.hero__scroll-btn {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+  z-index: 2;
+}
+
+.hero__scroll-btn:hover {
+  color: var(--purple-primary);
+  border-color: var(--border-purple);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .hero__container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3rem;
+  }
+
+  .hero__left {
+    align-items: center;
+  }
+
+  .hero__right {
+    order: -1;
+  }
+
+  .hero__desc {
+    text-align: center;
+  }
+
+  .hero__roles {
+    justify-content: center;
+  }
+
+  .hero__circle-wrap {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero__circle {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 5rem 0 3rem;
+  }
+
+  .hero__buttons {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__circle-wrap {
+    width: 240px;
+    height: 240px;
+  }
+
+  .hero__circle {
+    width: 200px;
+    height: 200px;
+  }
+}

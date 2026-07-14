@@ -1,0 +1,9 @@
+.section-header--left {
+  text-align: left;
+}
+.section-header--left .section-divider {
+  margin: 1rem 0 1.5rem;
+}
+.section-header--left .section-desc {
+  max-width: 600px;
+}
